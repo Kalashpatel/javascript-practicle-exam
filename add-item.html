@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- icons -->
+     <link rel="stylesheet" href="assests/css/bootstrap-icons.min.css">
+    <!-- font awesome -->
+     <link rel="stylesheet" href="assests/css/all.min.css">
+    <!-- fonts -->
+     <link rel="stylesheet" href="assests/css/offline-font.css">
+    <!-- bootstrap css -->
+     <link rel="stylesheet" href="assests/css/bootstrap.min.css">
+    <!-- custom stylesheet -->
+     <link rel="stylesheet" href="assests/css/style.css">
+    <title>Product | add-item</title>
+</head>
+<body data-bs-theme="dark">
+
+    <header class="p-3 bg-dark-subtle">
+            <div class="container">
+                <div class="row align-items-center justify-content-between">
+                    <div class="col-3">
+                        <h2 class="text-primary fs-1">Eproducts</h2>
+                    </div>
+                    <div class="col-4 d-flex gap-4">
+                        <form class="d-flex" role="search">
+                          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" id="searchInput"/>
+                          <button class="btn btn-outline-primary" type="submit">Search</button>
+                        </form>
+                        <a href="index.html" class="text-primary p-2 add-btn">Home page</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+    <main>
+        <section class="add-form p-80">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-xl-6">
+                        <form class="row g-3">
+                          <div class="col-md-6">
+                            <label for="inputEmail4" class="form-label">Item Name</label>
+                            <input type="text" class="form-control" id="item-name" placeholder="Enter item name">
+                          </div>
+                          <div class="col-md-6">
+                            <label for="inputEmail4" class="form-label">Item Id</label>
+                            <input type="number" class="form-control" id="item-id" placeholder="Enter item ID">
+                          </div>
+                          <div class="col-md-6">
+                            <label for="inputPassword4" class="form-label">Category</label>
+                            <select type="text" class="form-control" id="category">
+                              <option>laptop</option>
+                              <option>mobile</option>
+                              <option>tablet</option>
+                              <option>television</option>
+                              <option>headphone</option>
+                            </select>
+                          </div>
+                          <div class="col-md-6">
+                            <label>Item price</label>
+                            <input type="number" class="form-control" placeholder="Enter item price" id="price"> 
+                          </div>
+                          <div class="col-12">
+                            <label>Item Stock</label>
+                            <input type="number" class="form-control" placeholder="Enter item stock" id="stock"> 
+                          </div>
+                          <div class="col-12">
+                            <label for="inputAddress" class="form-label">Description</label>
+                            <input type="text" class="form-control" id="description" placeholder="enter description">
+                          </div>
+                          <div class="col-12">
+                            <label class="form-label">Product image url</label>
+                            <input type="text" class="form-control" id="image" placeholder="enter product url">
+                          </div>
+                          <div class="col-12">
+                            <button type="submit" class="btn btn-primary" onclick="addNewItem()">Add item</button>
+                          </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="item-list p-3 d-none d-xl-block">
+            <div class="container">
+                <div class="row justify-content-center text-center">
+                    <div class="col-9">
+                        <h2 class="text-primary">Item list</h2>
+                        <div class="list">
+                            <table border="1" cellpadding="20" cellspacing="1" class="bg-transparent mx-auto mt-2 w-auto">
+                                <thead>
+                                    <tr>
+                                        <th>Sr.no</th>
+                                        <th>Item Name</th>
+                                        <th>Item Category</th>
+                                        <th>Price</th>
+                                        <th>Item Description</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="itemTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="assests/js/bootstrap.bundle.min.js"></script>
+    <script src="assests/js/script.js"></script>
+
+
+</body>
+</html>

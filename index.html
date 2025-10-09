@@ -3,9 +3,136 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <!-- icons -->
+     <link rel="stylesheet" href="assests/css/bootstrap-icons.min.css">
+    <!-- font awesome -->
+     <link rel="stylesheet" href="assests/css/all.min.css">
+    <!-- fonts -->
+     <link rel="stylesheet" href="assests/css/offline-font.css">
+    <!-- bootstrap css -->
+     <link rel="stylesheet" href="assests/css/bootstrap.min.css">
+    <!-- custom stylesheet -->
+     <link rel="stylesheet" href="assests/css/style.css">
+    <!-- media query -->
+     <link rel="stylesheet" href="assests/css/media.css">
+    <title>Product page</title>
 </head>
-<body>
-    
+<body class="position-relative" data-bs-theme="dark">
+
+    <main class="z-3 position-relative">
+
+        <header class="p-3 bg-dark-subtle">
+            <div class="container">
+                <div class="row align-items-center justify-content-between">
+                    <div class="col-3">
+                        <h2 class="text-primary fs-1">Eproducts</h2>
+                    </div>
+                    <div class="col-4 d-flex gap-4">
+                        <form class="d-flex" role="search">
+                          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" id="searchInput"/>
+                          <button class="btn btn-outline-primary" type="submit">Search</button>
+                        </form>
+                        <a href="add-item.html" class="text-primary p-2 add-btn">Add item</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- about -->
+        <div class="d-flex align-items-start z-3 w-100 my-auto">
+          <div class="nav flex-column nav-pills me-3 position-fixed z-3 section-links d-none d-xl-block rounded-top-pill rounded-bottom-pill" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+            <button class="nav-link active border-0 fs-3 fw-bold transition position-relative" id="v-pills-laptop-tab" data-bs-toggle="pill" data-bs-target="#v-pills-laptop" type="button" role="tab" aria-controls="v-pills-laptop" aria-selected="true"><i class="bi bi-laptop fs-3 fw-bold me-2"></i><span class="position-absolute p-1 bg-transparent px-4 rounded-5 align-text-top section-title transition">Laptop</span></button>
+            <button class="nav-link border-0 fs-3 fw-bold transition position-relative" id="v-pills-mobile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-mobile" type="button" role="tab" aria-controls="v-pills-mobile" aria-selected="false"><i class="bi bi-phone fs-3 fw-bold me-2"></i><span class="position-absolute p-1 bg-transparent px-4 rounded-5 align-text-top section-title transition">Mobile phone</span></button>
+            <button class="nav-link border-0 fs-3 fw-bold transition position-relative" id="v-pills-tablet-tab" data-bs-toggle="pill" data-bs-target="#v-pills-tablet" type="button" role="tab" aria-controls="v-pills-tablet" aria-selected="false"><i class="bi bi-tablet-landscape fs-3 fw-bold me-2"></i><span class="position-absolute p-1 bg-transparent px-4 rounded-5 align-text-top section-title transition">Tablet</span></button>
+            <button class="nav-link border-0 fs-3 fw-bold transition position-relative" id="v-pills-television-tab" data-bs-toggle="pill" data-bs-target="#v-pills-television" type="button" role="tab" aria-controls="v-pills-television" aria-selected="false"><i class="bi bi-tv fs-3 fw-bold me-2"></i><span class="position-absolute p-1 bg-transparent px-4 rounded-5 align-text-top section-title transition">Television</span></button>
+            <button class="nav-link border-0 fs-3 fw-bold transition position-relative" id="v-pills-headphone-tab" data-bs-toggle="pill" data-bs-target="#v-pills-headphone" type="button" role="tab" aria-controls="v-pills-headphone" aria-selected="false"><i class="bi bi-headphones fs-3 fw-bold me-2"></i><span class="position-absolute p-1 bg-transparent px-4 rounded-5 align-text-top section-title transition">Headphone</span></button>
+          </div>
+          <div class="tab-content about position-relative pb-5 mx-auto w-100" id="v-pills-tabContent">
+            <div class="tab-pane fade show active w-100" id="v-pills-laptop" role="tabpanel" aria-labelledby="v-pills-laptop-tab" tabindex="0">
+                <div class="about-item mx-auto p-2 py-4 p-xl-5 bg-dark-subtle rounded-5">
+                    <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="section-type p-1 bg-light w-25 rounded-5 mb-3">
+                                <p class="fs-3 m-0 text-center fw-bold">Laptops</p>
+                            </div>
+                            <div class="row" id="laptop">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="v-pills-mobile" role="tabpanel" aria-labelledby="v-pills-mobile-tab" tabindex="0">
+                <div class="about-item mx-auto p-2 py-4 p-xl-5 bg-dark-subtle rounded-5">
+                    <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="section-type p-1 bg-light w-25 rounded-5 mb-3">
+                                <p class="fs-4 m-0 text-center fw-bold">Mobile phones</p>
+                            </div>
+                            <div class="row" id="mobile">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="v-pills-tablet" role="tabpanel" aria-labelledby="v-pills-tablet-tab" tabindex="0">
+                <div class="about-item mx-auto p-2 py-4 p-xl-5 bg-dark-subtle rounded-5">
+                    <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="section-type p-1 bg-light w-25 rounded-5 mb-3">
+                                <p class="fs-4 m-0 text-center fw-bold">Tablets</p>
+                            </div>
+                            <div class="row" id="tablet">
+
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="v-pills-television" role="tabpanel" aria-labelledby="v-pills-television-tab" tabindex="0">
+                <div class="about-item mx-auto p-2 py-4 p-xl-5 bg-dark-subtle rounded-5">
+                    <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="section-type p-1 bg-light w-25 rounded-5 mb-3">
+                                <p class="fs-4 m-0 text-center fw-bold">Televisions</p>
+                            </div>
+                            <div class="row" id="television">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="v-pills-headphone" role="tabpanel" aria-labelledby="v-pills-headphone-tab" tabindex="0">
+                <div class="about-item mx-auto p-2 py-4 p-xl-5 bg-dark-subtle rounded-5">
+                    <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="section-type p-1 bg-light w-25 rounded-5 mb-3">
+                                <p class="fs-4 m-0 text-center fw-bold">Headphones</p>
+                            </div>
+                            <div class="row" id="headphone">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+          </div>
+        </div>
+
+    </main>
+
+    <script src="assests/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
