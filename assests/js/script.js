@@ -179,7 +179,7 @@ function renderProducts() {
       container.innerHTML += `
         <div class="col-12 col-sm-6 col-lg-4 col-xxl-3 mb-4">
           <div class="card h-100 bg-primary-subtle text-white border-0 shadow-sm">
-            <img src="${product.image}" class="card-img-top" alt="${product.name}">
+            <img src="${product.image}" class="card-img-top p-img" alt="${product.name}">
             <div class="card-body d-flex flex-column">
               <h5 class="card-title">${product.name}</h5>
               <p class="card-text mb-1 small text-secondary">ID: ${product.id}</p>
@@ -383,4 +383,86 @@ function renderProducts() {
   renderTable();
 })();
 
+function searchProducts(query) {
+  const allProducts = JSON.parse(localStorage.getItem("EproductList")) || [];
+  query = query.trim().toLowerCase();
+
+  // Filter products by name or ID
+  const filtered = allProducts.filter(
+    (p) =>
+      p.name.toLowerCase().includes(query) ||
+      String(p.id).includes(query)
+  );
+
+  // Re-render home page with filtered results
+  renderFilteredProducts(filtered);
+}
+
+// Reuse the same render logic but with filtered list
+function renderFilteredProducts(products) {
+  const categories = ["laptop", "mobile", "tablet", "television", "headphone"];
+  categories.forEach(cat => {
+    const container = document.getElementById(cat);
+    if (container) container.innerHTML = "";
+  });
+
+  products.forEach(product => {
+    const container = document.getElementById(product.category);
+    if (container) {
+      container.innerHTML += `
+        <div class="col-12 col-sm-6 col-lg-4 col-xxl-3 mb-4">
+          <div class="card h-100 bg-dark text-white border-0 shadow-sm">
+            <img src="${product.image}" class="card-img-top" alt="${product.name}">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">${product.name}</h5>
+              <p class="card-text mb-1 small text-secondary">ID: ${product.id}</p>
+              <p class="card-text mb-1">₹${product.price.toLocaleString('en-IN')}</p>
+              <p class="card-text ${product.stock <= 0 ? 'text-danger' : 'text-success'} mb-2">
+                ${product.stock <= 0 ? 'Out of Stock' : 'In stock: ' + product.stock}
+              </p>
+              <p class="card-text small flex-grow-1">${product.description}</p>
+              <button class="btn btn-primary mt-2" ${product.stock <= 0 ? 'disabled' : ''}>
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  });
+
+  // If no results found
+  if (products.length === 0) {
+    categories.forEach(cat => {
+      const container = document.getElementById(cat);
+      if (container) {
+        container.innerHTML = `<div class="text-center text-secondary py-4">No products found</div>`;
+      }
+    });
+  }
+}
+
+const searchInput = document.getElementById("searchInput");
+const searchForm = document.querySelector('form[role="search"]');
+
+if (searchForm) {
+  searchForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const query = searchInput.value;
+    searchProducts(query);
+  });
+
+  // Optional: live search as user types
+  searchInput.addEventListener("input", () => {
+    const query = searchInput.value;
+    if (query.trim() === "") {
+      renderProducts(); // show all if input cleared
+    } else {
+      searchProducts(query);
+    }
+  });
+}
+
+
 document.addEventListener("DOMContentLoaded", renderProducts);
+
